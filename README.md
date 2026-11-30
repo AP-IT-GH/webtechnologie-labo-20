@@ -50,8 +50,8 @@ console.log("Zonder await:", multiply(4, 7));
 1. Open de pagina. Je krijgt niet `28` te zien. Wat zie je wel?
 2. Klap in de console het pijltje voor dat object open. In welke toestand staat de Promise op het moment van loggen? Welke toestand zie je als je de regel na die 2 seconden opnieuw openklapt?
 3. Voeg nu een `await` toe: `console.log("Met await:", await multiply(4, 7));`. Nu krijg je wel `28`. Verklaar het verschil in commentaar in je script.
-4. Zet die `await`-regel in een **gewone** functie (dus zonder `async`) en roep die functie aan. Welke foutmelding krijg je? Markeer die code daarna als commentaar.
-5. Zet de regel in een functie **met** `async` en roep die aan. Nu werkt het weer.
+4. Zet die `await`-regel in een **gewone** functie (dus zonder `async`) en roep die functie aan. Welke foutmelding krijg je?
+5. Zet `async` voor die functie. Nu werkt het weer. Laat geen code in commentaar achter: de coding guidelines verbieden dode code, dus verwijder wat je niet meer gebruikt.
 
 > Dit is een leesoefening. Je hoeft zelf nog geen Promise te schrijven, dat komt in oefening 7.
 
@@ -126,7 +126,7 @@ Kopieer je oplossing voor de vorige oefening naar de map voor de huidige oefenin
 3. Toon de foutboodschap in de console met `fout.message`.
 4. Controleer in de console dat de stappen **na** de `throw` niet meer worden uitgevoerd. Verklaar waarom in commentaar.
 
-## Oefening 6 (extra) – Dezelfde code met then en catch
+## Oefening 6 – Dezelfde code met then en catch
 
 ### Leerdoelen
 - Je leert de oudere `.then()`- en `.catch()`-notatie lezen en schrijven.
@@ -150,9 +150,9 @@ Kopieer opnieuw eerst je eerdere oplossingen naar de map voor deze oefening en d
 ### Opdracht
 Tot nu toe kreeg je de `multiply()`-functie cadeau. Nu schrijf je er zelf een.
 
-1. Schrijf een functie `checkVoorraad(aantal)` die een Promise teruggeeft.
+1. Schrijf een functie `checkStock(amount)` die een Promise teruggeeft.
 2. Laat de Promise na 2 seconden een beslissing nemen:
-   - is `aantal` **groter dan of gelijk aan 5**, dan `resolve` je met de boodschap `"Genoeg op voorraad: X stuks"`;
+   - is `amount` **groter dan of gelijk aan 5**, dan `resolve` je met de boodschap `"Genoeg op voorraad: X stuks"`;
    - anders `reject` je met `new Error("Te weinig voorraad: X stuks")`.
 3. Roep de functie twee keer aan met `await`: één keer met een waarde die slaagt, één keer met een waarde die mislukt. Handel beide af met `try`/`catch`.
 4. Toon bij een fout enkel de boodschap, dus `fout.message`, en niet het volledige Error-object.
@@ -166,10 +166,10 @@ Tot nu toe kreeg je de `multiply()`-functie cadeau. Nu schrijf je er zelf een.
 - Je kent het verschil tussen `Promise.all()` en `Promise.race()`.
 
 ### Opdracht
-Schrijf drie functies die elk een Promise teruggeven en die elk een andere wachttijd hebben: `haalGebruiker()` (1200 ms), `haalBerichten()` (500 ms) en `haalInstellingen()` (1800 ms). Elke functie `resolve`t met een eenvoudige string.
+Schrijf drie functies die elk een Promise teruggeven en die elk een andere wachttijd hebben: `fetchUser()` (1200 ms), `fetchMessages()` (500 ms) en `fetchSettings()` (1800 ms). Elke functie `resolve`t met een eenvoudige string.
 
 1. Wacht de drie functies eerst **na elkaar** af met drie `await`-regels. Hoe lang duurt dat in totaal?
 2. Start ze nu samen met `await Promise.all([...])` en toon het resultaat. Wat krijg je terug, en in welke volgorde staan de resultaten?
 3. Hoe lang duurt die `Promise.all()` ongeveer? Verklaar waarom het niet de som van de drie wachttijden is.
 4. Doe hetzelfde met `await Promise.race([...])`. Welk resultaat krijg je, en waarom net dat ene?
-5. Voeg een vierde functie `faalSnel()` toe die na 300 ms `reject`t met `new Error("Netwerkfout")`. Geef die samen met `haalGebruiker()` aan `Promise.all()` en kijk wat er in je `catch`-blok gebeurt.
+5. Voeg een vierde functie `failFast()` toe die na 300 ms `reject`t met `new Error("Netwerkfout")`. Geef die samen met `fetchUser()` aan `Promise.all()` en kijk wat er in je `catch`-blok gebeurt.
